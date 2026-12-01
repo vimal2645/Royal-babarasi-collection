@@ -9,31 +9,30 @@ export const siteConfig = {
   shortName: 'Royal Banarsi',
   tagline: 'Woven in Varanasi, Worn with Pride',
   logoText: 'Royal Banarsi',
-  logoMotif: '✦', // gold motif character next to logo
+  logoMotif: '✦',
 
   // ── Contact ──────────────────────────────────────────────
-  whatsappNumber: '918922834291', // international format, no +
+  whatsappNumber: '918922834291',
   phone: '+91 89228 34291',
   email: 'care@royalbanarsi.in',
-  address: "Weaver's Lane, Varanasi, Uttar Pradesh 221001, India",
+  address: 'Varanasi, Uttar Pradesh, India',
 
   // ── Social ───────────────────────────────────────────────
   social: {
     instagram: 'https://instagram.com/royalbanarsi',
     facebook: 'https://facebook.com/royalbanarsi',
     youtube: 'https://youtube.com/@royalbanarsi',
-    pinterest: 'https://pinterest.com/royalbanarsi',
   },
 
-  // ── Announcement bar messages (cycle through these) ───────
+  // ── Announcement bar messages ────────────────────────────
   announcements: [
-    'Free shipping on orders above ₹999 across India',
-    'Order directly on WhatsApp — instant confirmation!',
-    'Authentic handloom Banarasi sarees — straight from Varanasi weavers',
+    'Order directly on WhatsApp — quick confirmation & personal assistance',
+    'Handpicked Banarasi Sarees & Suits — direct from Varanasi',
+    'Request live WhatsApp photos & videos of any weave before ordering',
   ],
 
   // ── SEO defaults ─────────────────────────────────────────
-  siteUrl: 'https://royalbanarsi.in',
+  siteUrl: 'https://royal-babarasi-collection.vercel.app',
   defaultDescription:
-    'Shop authentic Banarasi sarees — Katan Silk, Georgette, Organza, Bridal, Tissue and more. Handwoven by master weavers in Varanasi. Order via WhatsApp.',
+    'Explore authentic Banarasi sarees and suits from Royal Banarsi Collection — Mashroo, Organza, Pure Silk, Tanchui, and more. Order directly on WhatsApp.',
 };

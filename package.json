@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "optimize-media": "node scripts/optimize-media.mjs"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

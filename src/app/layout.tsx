@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Playfair_Display, Inter } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/config/site';
+import { products } from '@/data/products';
+import { getCategories, getFabrics } from '@/data/collections';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AnnouncementBar from '@/components/AnnouncementBar';
@@ -20,14 +22,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.defaultDescription,
   keywords: [
-    'Banarasi saree', 'Banarasi silk', 'Katan silk', 'handloom saree',
-    'Varanasi saree', 'wedding saree', 'bridal saree', 'zari saree',
+    'Banarasi saree', 'Banarasi suit', 'Mashroo silk', 'Pure silk saree',
+    'Organza saree', 'Tanchoi saree', 'Varanasi saree',
   ],
   openGraph: {
     type: 'website',
@@ -44,11 +47,27 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const categories = getCategories().map(({ slug, name, count }) => ({ slug, name, count }));
+  const fabrics = getFabrics().map(({ slug, name, count }) => ({ slug, name, count }));
+  const searchItems = products.map(({ id, slug, name, category, fabric, color }) => ({
+    id,
+    slug,
+    name,
+    category,
+    fabric,
+    color,
+  }));
+
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="font-inter min-h-screen flex flex-col">
         <AnnouncementBar />
-        <Header />
+        <Header
+          categories={categories}
+          fabrics={fabrics}
+          totalCount={products.length}
+          searchItems={searchItems}
+        />
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsApp />

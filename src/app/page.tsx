@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { heroSlides } from '@/data/collections';
+import { getMediaMeta } from '@/data/media';
 import HeroSlider from '@/components/home/HeroSlider';
-import ShopByFabric from '@/components/home/ShopByFabric';
-import ShopByOccasion from '@/components/home/ShopByOccasion';
+import ShopByCategory from '@/components/home/ShopByCategory';
 import NewArrivals from '@/components/home/NewArrivals';
-import ShopByPattern from '@/components/home/ShopByPattern';
-import ShopTheLooks from '@/components/home/ShopTheLooks';
-import Testimonials from '@/components/home/Testimonials';
+import WhatsAppStrip from '@/components/home/WhatsAppStrip';
 import TrustBadges from '@/components/home/TrustBadges';
 
 export const metadata: Metadata = {
@@ -15,15 +14,21 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const slidesWithDimensions = heroSlides.map((slide) => {
+    const meta = getMediaMeta(slide.image);
+    return {
+      ...slide,
+      width: meta.width,
+      height: meta.height,
+    };
+  });
+
   return (
     <>
-      <HeroSlider />
-      <ShopByFabric />
-      <ShopByOccasion />
+      <HeroSlider slides={slidesWithDimensions} />
+      <ShopByCategory />
       <NewArrivals />
-      <ShopByPattern />
-      <ShopTheLooks />
-      <Testimonials />
+      <WhatsAppStrip />
       <TrustBadges />
     </>
   );

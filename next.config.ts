@@ -2,12 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "picsum.photos",
-      },
-    ],
+    formats: ["image/avif", "image/webp"],
+  },
+  outputFileTracingExcludes: {
+    "*": ["./public/assets/**"],
   },
   turbopack: {
     root: __dirname,

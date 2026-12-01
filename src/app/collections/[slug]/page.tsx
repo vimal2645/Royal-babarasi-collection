@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { products } from '@/data/products';
-import { fabrics, occasions, patterns } from '@/data/collections';
+import { getCategories, getColors, getFabrics, toSlug } from '@/data/collections';
 import ProductCard from '@/components/ProductCard';
 import CollectionFilters from '@/components/CollectionFilters';
 import CollectionSort from '@/components/CollectionSort';
@@ -12,7 +12,6 @@ interface Props {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{
     fabric?: string;
-    occasion?: string;
     color?: string;
     price?: string;
     sort?: string;
@@ -20,121 +19,82 @@ interface Props {
   }>;
 }
 
-const slugToLabel: Record<string, string> = {
-  all: 'All Sarees',
-  'new-arrivals': 'New Arrivals',
-  'katan-silk': 'Katan Silk',
-  georgette: 'Georgette',
-  organza: 'Organza',
-  'tissue-silk': 'Tissue Silk',
-  tissue: 'Tissue Silk',
-  tanchoi: 'Tanchoi',
-  cutwork: 'Cutwork',
-  shattir: 'Shattir',
-  wedding: 'Wedding',
-  party: 'Party',
-  puja: 'Puja',
-  festive: 'Festive',
-  bridal: 'Bridal',
-  jaal: 'Jaal',
-  butta: 'Butta',
-  brocade: 'Brocade',
-  meenakari: 'Meenakari',
-  'zari-border': 'Zari Border',
-  floral: 'Floral',
-  stripe: 'Stripe',
-  check: 'Check',
-  plain: 'Plain',
-  handwork: 'Handwork',
-  geometric: 'Geometric',
-  paisleys: 'Paisleys',
-  'temple-border': 'Temple Border',
-  kadhua: 'Kadhua',
-};
+function resolveCollection(slug: string) {
+  const categories = getCategories();
+  const fabrics = getFabrics();
 
-function getProductsBySlug(slug: string) {
-  if (slug === 'all') return products;
-  if (slug === 'new-arrivals') {
-    const news = products.filter((p) => p.badge === 'New');
-    return news.length > 0 ? news.concat(products.filter((p) => p.badge !== 'New')) : products;
-  }
-  if (slug === 'bridal') {
-    return products.filter((p) => p.occasion.map((o) => o.toLowerCase()).includes('wedding'));
+  if (slug === 'all') {
+    return { title: 'All Products', items: products };
   }
 
-  const normalizedSlug = slug === 'tissue' ? 'tissue-silk' : slug;
-  const fabric = fabrics.find((f) => f.slug === normalizedSlug);
+  const category = categories.find((c) => c.slug === slug);
+  if (category) {
+    return {
+      title: category.name,
+      items: products.filter((p) => toSlug(p.category) === slug),
+    };
+  }
+
+  const fabric = fabrics.find((f) => f.slug === slug);
   if (fabric) {
-    return products.filter(
-      (p) =>
-        p.fabric.toLowerCase().replace(/\s+/g, '-') === normalizedSlug ||
-        p.fabric === fabric.name
-    );
+    return {
+      title: fabric.name,
+      items: products.filter((p) => p.fabric && toSlug(p.fabric) === slug),
+    };
   }
 
-  const occasion = occasions.find((o) => o.slug === slug);
-  if (occasion) {
-    return products.filter((p) =>
-      p.occasion.map((o) => o.toLowerCase()).includes(slug)
-    );
-  }
-
-  const pattern = patterns.find((pt) => pt.slug === slug);
-  if (pattern) {
-    const matched = products.filter(
-      (p) => p.pattern.toLowerCase().replace(/\s+/g, '-') === slug
-    );
-    return matched.length > 0 ? matched : products;
-  }
-
-  return products;
+  return null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const label = slugToLabel[slug] ?? slug.replace(/-/g, ' ');
+  const resolved = resolveCollection(slug);
+  if (!resolved) return { title: 'Collection Not Found' };
   return {
-    title: `${label} Sarees`,
-    description: `Shop authentic Banarasi ${label} sarees handwoven in Varanasi. Order directly via WhatsApp.`,
+    title: resolved.title,
+    description: `Browse ${resolved.title} from Royal Banarsi Collection. Order directly on WhatsApp.`,
   };
 }
 
 export default async function CollectionPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
-  const label = slugToLabel[slug] ?? slug.replace(/-/g, ' ');
-  const baseProducts = getProductsBySlug(slug);
-  const availableColors = Array.from(new Set(products.map((p) => p.color)));
+  const resolved = resolveCollection(slug);
+  if (!resolved) notFound();
 
-  let filtered = baseProducts;
+  const categories = getCategories();
+  const fabrics = getFabrics();
+  const colors = getColors();
+  const hasPrices = products.some((p) => p.price !== null);
+
+  let filtered = resolved.items;
   if (sp.fabric) {
-    filtered = filtered.filter(
-      (p) => p.fabric.toLowerCase().replace(/\s+/g, '-') === sp.fabric
-    );
-  }
-  if (sp.occasion) {
-    filtered = filtered.filter((p) =>
-      p.occasion.map((o) => o.toLowerCase()).includes(sp.occasion!)
-    );
+    filtered = filtered.filter((p) => p.fabric && toSlug(p.fabric) === sp.fabric);
   }
   if (sp.color) {
-    filtered = filtered.filter((p) => p.color.toLowerCase() === sp.color);
+    filtered = filtered.filter((p) => toSlug(p.color) === sp.color);
   }
-  if (sp.price === 'under-12000') {
-    filtered = filtered.filter((p) => p.price < 12000);
-  } else if (sp.price === '12000-20000') {
-    filtered = filtered.filter((p) => p.price >= 12000 && p.price <= 20000);
-  } else if (sp.price === 'above-20000') {
-    filtered = filtered.filter((p) => p.price > 20000);
+  if (hasPrices && sp.price) {
+    if (sp.price === 'under-12000') {
+      filtered = filtered.filter((p) => p.price !== null && p.price < 12000);
+    } else if (sp.price === '12000-20000') {
+      filtered = filtered.filter(
+        (p) => p.price !== null && p.price >= 12000 && p.price <= 20000
+      );
+    } else if (sp.price === 'above-20000') {
+      filtered = filtered.filter((p) => p.price !== null && p.price > 20000);
+    }
   }
 
-  if (sp.sort === 'price-asc') {
-    filtered = [...filtered].sort((a, b) => a.price - b.price);
+  if (sp.sort === 'name-asc') {
+    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sp.sort === 'price-asc') {
+    filtered = [...filtered].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
   } else if (sp.sort === 'price-desc') {
-    filtered = [...filtered].sort((a, b) => b.price - a.price);
+    filtered = [...filtered].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
   }
 
-  const perPage = 9;
+  const perPage = 12;
   const page = Math.max(1, Number(sp.page ?? 1));
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   const safePage = Math.min(page, totalPages);
@@ -143,7 +103,6 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   const buildPageHref = (pageNum: number) => {
     const qs = new URLSearchParams();
     if (sp.fabric) qs.set('fabric', sp.fabric);
-    if (sp.occasion) qs.set('occasion', sp.occasion);
     if (sp.color) qs.set('color', sp.color);
     if (sp.price) qs.set('price', sp.price);
     if (sp.sort) qs.set('sort', sp.sort);
@@ -153,46 +112,42 @@ export default async function CollectionPage({ params, searchParams }: Props) {
 
   return (
     <>
-      {/* Banner */}
-      <div className="relative h-48 md:h-64 overflow-hidden">
-        <Image
-          src={`https://picsum.photos/seed/col_${slug}/1400/400`}
-          alt={`${label} Banarasi Sarees`}
-          fill
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-black/25" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-white/75 mb-2">
+      {/* Clean gradient collection banner */}
+      <div className="bg-gradient-to-r from-[#4b0911] via-[#6B0F1A] to-[#4b0911] text-white py-12 md:py-16 border-b-2 border-[#C9A24B]/40">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
+          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-1 text-xs text-white/75 mb-2">
             <Link href="/" className="hover:text-white">Home</Link>
             <ChevronRight size={12} />
             <span>Collections</span>
             <ChevronRight size={12} />
-            <span className="text-white">{label}</span>
+            <span className="text-white">{resolved.title}</span>
           </nav>
-          <h1 className="font-playfair text-3xl md:text-4xl font-bold capitalize">{label} Sarees</h1>
-          <p className="text-sm text-white/85 mt-2">{filtered.length} styles</p>
+          <h1 className="font-playfair text-3xl md:text-4xl font-bold">{resolved.title}</h1>
+          <p className="text-sm text-white/85 mt-2">
+            {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
+          </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar filters */}
           <aside className="lg:w-60 flex-shrink-0">
             <CollectionFilters
               currentSlug={slug}
-              availableColors={availableColors}
+              categories={categories}
+              fabrics={fabrics}
+              colors={colors}
+              hasPrices={hasPrices}
               searchParams={sp}
             />
           </aside>
 
-          {/* Product grid */}
           <div className="flex-1">
-            {/* Sort bar */}
             <div className="flex items-center justify-between mb-6">
-              <p className="text-sm text-gray-600">{filtered.length} products</p>
-              <CollectionSort currentSort={sp.sort ?? ''} />
+              <p className="text-sm text-gray-600">
+                Showing {paged.length} of {filtered.length}
+              </p>
+              <CollectionSort currentSort={sp.sort ?? ''} hasPrices={hasPrices} />
             </div>
 
             {paged.length > 0 ? (
@@ -203,7 +158,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
               </div>
             ) : (
               <div className="text-center py-20 text-gray-500 bg-white rounded-xl border border-gray-100">
-                <p className="text-lg font-medium text-[#1C1C1E]">No sarees found</p>
+                <p className="text-lg font-medium text-[#1C1C1E]">No matching items found</p>
                 <p className="text-sm mt-1 mb-4">Try clearing or adjusting your filters</p>
                 <Link
                   href={`/collections/${slug}`}
@@ -214,7 +169,6 @@ export default async function CollectionPage({ params, searchParams }: Props) {
               </div>
             )}
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center gap-2 mt-10">
                 {Array.from({ length: totalPages }).map((_, i) => {

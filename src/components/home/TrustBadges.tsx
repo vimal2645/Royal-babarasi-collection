@@ -1,25 +1,25 @@
-import { ShieldCheck, Truck, MessageCircle, RotateCcw } from 'lucide-react';
+import { ShieldCheck, MessageCircle, Video, MapPin } from 'lucide-react';
 
 const badges = [
   {
     icon: ShieldCheck,
-    title: 'Authentic Banarasi Weave',
-    desc: 'Every saree is handloom-certified and directly sourced from Varanasi weavers',
+    title: 'Authentic Varanasi Weaves',
+    desc: 'Curated Banarasi sarees and suits directly from Varanasi',
   },
   {
-    icon: Truck,
-    title: 'Direct from Varanasi',
-    desc: 'Skip the middleman — fresh from master weavers to your doorstep',
+    icon: Video,
+    title: 'Live Video Preview',
+    desc: 'Request live video calls or close-up clips before placing an order',
   },
   {
     icon: MessageCircle,
     title: 'Order via WhatsApp',
-    desc: 'Simple, personal, instant — just message us and we handle everything',
+    desc: 'Direct personal assistance for price, colours & dispatch details',
   },
   {
-    icon: RotateCcw,
-    title: 'Easy Returns',
-    desc: 'Not satisfied? We offer hassle-free returns within 7 days of delivery',
+    icon: MapPin,
+    title: 'Varanasi Heritage',
+    desc: 'Handpicked traditional & contemporary Banarasi pieces',
   },
 ];
 
@@ -37,7 +37,7 @@ export default function TrustBadges() {
                 </div>
                 <div>
                   <p className="font-semibold text-sm text-[#1C1C1E] mb-1">{badge.title}</p>
-                  <p className="text-xs text-gray-500 leading-relaxed">{badge.desc}</p>
+                  <p className="text-xs text-gray-600 leading-relaxed">{badge.desc}</p>
                 </div>
               </div>
             );

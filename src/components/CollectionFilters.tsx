@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { SlidersHorizontal, X } from 'lucide-react';
-import { fabrics, occasions } from '@/data/collections';
+import type { DerivedCollection } from '@/data/collections';
 
 interface SearchFilters {
+  category?: string;
   fabric?: string;
-  occasion?: string;
   color?: string;
   price?: string;
   sort?: string;
@@ -16,7 +16,10 @@ interface SearchFilters {
 
 interface Props {
   currentSlug: string;
-  availableColors: string[];
+  categories: DerivedCollection[];
+  fabrics: DerivedCollection[];
+  colors: { slug: string; name: string; count: number }[];
+  hasPrices: boolean;
   searchParams: SearchFilters;
 }
 
@@ -28,14 +31,16 @@ const priceRanges = [
 
 function FilterContent({
   currentSlug,
-  availableColors,
+  categories,
+  fabrics,
+  colors,
+  hasPrices,
   searchParams,
   onSelect,
 }: Props & { onSelect?: () => void }) {
   const buildUrl = (key: string, value: string) => {
     const sp = new URLSearchParams();
     if (key !== 'fabric' && searchParams.fabric) sp.set('fabric', searchParams.fabric);
-    if (key !== 'occasion' && searchParams.occasion) sp.set('occasion', searchParams.occasion);
     if (key !== 'color' && searchParams.color) sp.set('color', searchParams.color);
     if (key !== 'price' && searchParams.price) sp.set('price', searchParams.price);
     if (searchParams.sort) sp.set('sort', searchParams.sort);
@@ -45,7 +50,7 @@ function FilterContent({
   };
 
   const hasFilters = Boolean(
-    searchParams.fabric || searchParams.occasion || searchParams.color || searchParams.price
+    searchParams.fabric || searchParams.color || searchParams.price
   );
 
   return (
@@ -60,125 +65,140 @@ function FilterContent({
         </Link>
       )}
 
-      {/* Fabric filter */}
-      <div>
-        <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
-          Fabric
-        </h3>
-        <ul className="space-y-1.5">
-          {fabrics.map((f) => {
-            const active = searchParams.fabric === f.slug;
-            return (
-              <li key={f.slug}>
-                <Link
-                  href={buildUrl('fabric', active ? '' : f.slug)}
-                  onClick={onSelect}
-                  className={`text-sm block py-1 hover:text-[#6B0F1A] transition-colors ${
-                    active ? 'text-[#6B0F1A] font-semibold' : 'text-gray-600'
-                  }`}
-                >
-                  {active ? `✓ ${f.name}` : f.name}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* Occasion filter */}
-      <div>
-        <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
-          Occasion
-        </h3>
-        <ul className="space-y-1.5">
-          {occasions.map((o) => {
-            const active = searchParams.occasion === o.slug;
-            return (
-              <li key={o.slug}>
-                <Link
-                  href={buildUrl('occasion', active ? '' : o.slug)}
-                  onClick={onSelect}
-                  className={`text-sm block py-1 hover:text-[#6B0F1A] transition-colors ${
-                    active ? 'text-[#6B0F1A] font-semibold' : 'text-gray-600'
-                  }`}
-                >
-                  {active ? `✓ ${o.name}` : o.name}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* Color filter */}
-      <div>
-        <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
-          Color
-        </h3>
-        <div className="flex flex-wrap gap-1.5">
-          {availableColors.map((color) => {
-            const slugColor = color.toLowerCase();
-            const active = searchParams.color === slugColor;
-            return (
+      {/* Categories derived from data */}
+      {categories.length > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
+            Category
+          </h3>
+          <ul className="space-y-1.5">
+            <li>
               <Link
-                key={color}
-                href={buildUrl('color', active ? '' : slugColor)}
+                href="/collections/all"
                 onClick={onSelect}
-                className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
-                  active
-                    ? 'bg-[#6B0F1A] text-white border-[#6B0F1A]'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#6B0F1A]'
+                className={`text-sm block py-1 hover:text-[#6B0F1A] transition-colors ${
+                  currentSlug === 'all' ? 'text-[#6B0F1A] font-semibold' : 'text-gray-700'
                 }`}
               >
-                {color}
+                All Products
               </Link>
-            );
-          })}
+            </li>
+            {categories.map((c) => {
+              const active = currentSlug === c.slug;
+              return (
+                <li key={c.slug}>
+                  <Link
+                    href={`/collections/${c.slug}`}
+                    onClick={onSelect}
+                    className={`text-sm flex items-center justify-between py-1 hover:text-[#6B0F1A] transition-colors ${
+                      active ? 'text-[#6B0F1A] font-semibold' : 'text-gray-700'
+                    }`}
+                  >
+                    <span>{c.name}</span>
+                    <span className="text-xs text-gray-500">({c.count})</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
+      )}
 
-      {/* Price ranges */}
-      <div>
-        <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
-          Price
-        </h3>
-        <ul className="space-y-1.5">
-          {priceRanges.map((range) => {
-            const active = searchParams.price === range.slug;
-            return (
-              <li key={range.slug}>
+      {/* Fabrics derived dynamically from non-null product fabrics */}
+      {fabrics.length > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
+            Fabric
+          </h3>
+          <ul className="space-y-1.5">
+            {fabrics.map((f) => {
+              const active = searchParams.fabric === f.slug;
+              return (
+                <li key={f.slug}>
+                  <Link
+                    href={buildUrl('fabric', active ? '' : f.slug)}
+                    onClick={onSelect}
+                    className={`text-sm flex items-center justify-between py-1 hover:text-[#6B0F1A] transition-colors ${
+                      active ? 'text-[#6B0F1A] font-semibold' : 'text-gray-700'
+                    }`}
+                  >
+                    <span>{active ? `✓ ${f.name}` : f.name}</span>
+                    <span className="text-xs text-gray-500">({f.count})</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      {/* Colors derived dynamically from products */}
+      {colors.length > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
+            Colour
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {colors.map((color) => {
+              const active = searchParams.color === color.slug;
+              return (
                 <Link
-                  href={buildUrl('price', active ? '' : range.slug)}
+                  key={color.slug}
+                  href={buildUrl('color', active ? '' : color.slug)}
                   onClick={onSelect}
-                  className={`text-sm block py-1 hover:text-[#6B0F1A] transition-colors ${
-                    active ? 'text-[#6B0F1A] font-semibold' : 'text-gray-600'
+                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
+                    active
+                      ? 'bg-[#6B0F1A] text-white border-[#6B0F1A]'
+                      : 'bg-white text-gray-700 border-gray-200 hover:border-[#6B0F1A]'
                   }`}
                 >
-                  {active ? `✓ ${range.label}` : range.label}
+                  {color.name}
                 </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Price filter only shown when at least one product has a numeric price */}
+      {hasPrices && (
+        <div>
+          <h3 className="text-xs font-semibold text-[#6B0F1A] uppercase tracking-wider mb-3">
+            Price
+          </h3>
+          <ul className="space-y-1.5">
+            {priceRanges.map((range) => {
+              const active = searchParams.price === range.slug;
+              return (
+                <li key={range.slug}>
+                  <Link
+                    href={buildUrl('price', active ? '' : range.slug)}
+                    onClick={onSelect}
+                    className={`text-sm block py-1 hover:text-[#6B0F1A] transition-colors ${
+                      active ? 'text-[#6B0F1A] font-semibold' : 'text-gray-700'
+                    }`}
+                  >
+                    {active ? `✓ ${range.label}` : range.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
 
-export default function CollectionFilters({
-  currentSlug,
-  availableColors,
-  searchParams,
-}: Props) {
+export default function CollectionFilters(props: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const hasFilters = Boolean(
-    searchParams.fabric || searchParams.occasion || searchParams.color || searchParams.price
+    props.searchParams.fabric || props.searchParams.color || props.searchParams.price
   );
 
   return (
     <>
-      {/* Mobile trigger button */}
       <div className="lg:hidden mb-2">
         <button
           type="button"
@@ -191,16 +211,10 @@ export default function CollectionFilters({
         </button>
       </div>
 
-      {/* Desktop sidebar */}
       <div className="hidden lg:block bg-white rounded-xl p-5 border border-gray-100 shadow-xs">
-        <FilterContent
-          currentSlug={currentSlug}
-          availableColors={availableColors}
-          searchParams={searchParams}
-        />
+        <FilterContent {...props} />
       </div>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
@@ -218,12 +232,7 @@ export default function CollectionFilters({
                 <X size={20} className="text-[#6B0F1A]" />
               </button>
             </div>
-            <FilterContent
-              currentSlug={currentSlug}
-              availableColors={availableColors}
-              searchParams={searchParams}
-              onSelect={() => setMobileOpen(false)}
-            />
+            <FilterContent {...props} onSelect={() => setMobileOpen(false)} />
           </aside>
         </div>
       )}

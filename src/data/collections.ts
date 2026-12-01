@@ -1,126 +1,89 @@
 // ============================================================
 //  src/data/collections.ts
-//  Defines fabrics, occasions and patterns used throughout the site.
+//  ALL categories, fabrics, and colours are derived dynamically
+//  from src/data/products.ts — empty items never appear.
 // ============================================================
 
-export interface FabricCollection {
-  slug: string;
-  name: string;
-  description: string;
-  image: string; // picsum seed
-  productCount?: number;
-}
+import { products, type Product } from './products';
 
-export interface OccasionCollection {
-  slug: string;
-  name: string;
-  description: string;
-  image: string;
-}
-
-export interface Pattern {
+export interface DerivedCollection {
   slug: string;
   name: string;
   image: string;
+  count: number;
 }
 
-const IMG = (seed: number, w = 400, h = 500) =>
-  `https://picsum.photos/seed/rb_col${seed}/${w}/${h}`;
+export function toSlug(value: string): string {
+  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
 
-export const fabrics: FabricCollection[] = [
-  {
-    slug: 'katan-silk',
-    name: 'Katan Silk',
-    description: 'The purest form of Banarasi silk — tightly woven, heavy and lustrous.',
-    image: IMG(1),
-  },
-  {
-    slug: 'georgette',
-    name: 'Georgette',
-    description: 'Lightweight and fluid, perfect for all-day wear with Banarasi zari.',
-    image: IMG(2),
-  },
-  {
-    slug: 'organza',
-    name: 'Organza',
-    description: 'Sheer and crisp with a natural shimmer, ideal for bridal trousseau.',
-    image: IMG(3),
-  },
-  {
-    slug: 'tissue-silk',
-    name: 'Tissue Silk',
-    description: 'Metallic-weft silk that catches every ray of light with a golden glow.',
-    image: IMG(4),
-  },
-  {
-    slug: 'tanchoi',
-    name: 'Tanchoi',
-    description: 'Dense, satin-like surface with coloured silk weft floats — a Varanasi classic.',
-    image: IMG(5),
-  },
-  {
-    slug: 'cutwork',
-    name: 'Cutwork',
-    description: 'Open lace-like patterns created by cutting weft threads — intricate and rare.',
-    image: IMG(6),
-  },
-  {
-    slug: 'shattir',
-    name: 'Shattir',
-    description: 'The heaviest Banarasi weave — opulent brocade with pure gold and silver zari.',
-    image: IMG(7),
-  },
-];
+export function getCategories(): DerivedCollection[] {
+  const map = new Map<string, Product[]>();
+  for (const p of products) {
+    const list = map.get(p.category) ?? [];
+    list.push(p);
+    map.set(p.category, list);
+  }
+  return Array.from(map.entries()).map(([name, items]) => ({
+    slug: toSlug(name),
+    name,
+    image: items[0].images[0],
+    count: items.length,
+  }));
+}
 
-export const occasions: OccasionCollection[] = [
-  {
-    slug: 'wedding',
-    name: 'Wedding',
-    description: 'Bridal and ceremonial sarees for the most special day.',
-    image: IMG(10, 500, 500),
-  },
-  {
-    slug: 'party',
-    name: 'Party',
-    description: 'Glamorous sarees that command every room you enter.',
-    image: IMG(11, 500, 500),
-  },
-  {
-    slug: 'puja',
-    name: 'Puja',
-    description: 'Devotional elegance — traditional weaves for auspicious occasions.',
-    image: IMG(12, 500, 500),
-  },
-  {
-    slug: 'festive',
-    name: 'Festive',
-    description: 'Vibrant and celebratory — for Diwali, Dussehra and every joyful moment.',
-    image: IMG(13, 500, 500),
-  },
-];
+export function getFabrics(): DerivedCollection[] {
+  const map = new Map<string, Product[]>();
+  for (const p of products) {
+    if (!p.fabric) continue;
+    const list = map.get(p.fabric) ?? [];
+    list.push(p);
+    map.set(p.fabric, list);
+  }
+  return Array.from(map.entries()).map(([name, items]) => ({
+    slug: toSlug(name),
+    name,
+    image: items[0].images[0],
+    count: items.length,
+  }));
+}
 
-export const patterns: Pattern[] = [
-  { slug: 'jaal', name: 'Jaal', image: IMG(20, 200, 200) },
-  { slug: 'butta', name: 'Butta', image: IMG(21, 200, 200) },
-  { slug: 'brocade', name: 'Brocade', image: IMG(22, 200, 200) },
-  { slug: 'meenakari', name: 'Meenakari', image: IMG(23, 200, 200) },
-  { slug: 'zari-border', name: 'Zari Border', image: IMG(24, 200, 200) },
-  { slug: 'floral', name: 'Floral', image: IMG(25, 200, 200) },
-  { slug: 'stripe', name: 'Stripe', image: IMG(26, 200, 200) },
-  { slug: 'check', name: 'Check', image: IMG(27, 200, 200) },
-  { slug: 'plain', name: 'Plain', image: IMG(28, 200, 200) },
-  { slug: 'handwork', name: 'Handwork', image: IMG(29, 200, 200) },
-  { slug: 'geometric', name: 'Geometric', image: IMG(30, 200, 200) },
-  { slug: 'paisleys', name: 'Paisleys', image: IMG(31, 200, 200) },
-  { slug: 'temple-border', name: 'Temple Border', image: IMG(32, 200, 200) },
-  { slug: 'kadhua', name: 'Kadhua', image: IMG(33, 200, 200) },
-];
+export function getColors(): { slug: string; name: string; count: number }[] {
+  const map = new Map<string, number>();
+  for (const p of products) {
+    map.set(p.color, (map.get(p.color) ?? 0) + 1);
+  }
+  return Array.from(map.entries()).map(([name, count]) => ({
+    slug: toSlug(name),
+    name,
+    count,
+  }));
+}
 
-// Shop the Looks editorial cards
-export const looks = [
-  { id: 'l1', title: 'The Bridal Dawn', product: 'katan-silk-red-jaal', image: IMG(40, 300, 420) },
-  { id: 'l2', title: 'Evening Royale', product: 'tissue-silk-meenakari-blue', image: IMG(41, 300, 420) },
-  { id: 'l3', title: 'Garden Party', product: 'georgette-gold-butta', image: IMG(42, 300, 420) },
-  { id: 'l4', title: 'Puja Mornings', product: 'cutwork-cream-zari-border', image: IMG(43, 300, 420) },
-  { id: 'l5', title: 'The Heritage Look', product: 'shattir-maroon-brocade', image: IMG(44, 300, 420) },
+// Hero slides using real landscape photos from /public/optimized
+export const heroSlides = [
+  {
+    id: 'hero-1',
+    image: '/optimized/images/magenta-floral-brocade-1.webp',
+    heading: 'Royal Banarsi Collection',
+    subheading: 'Authentic Banarasi sarees & suits — handpicked weaves from Varanasi',
+    cta: 'Explore Collection',
+    href: '/collections/all',
+  },
+  {
+    id: 'hero-2',
+    image: '/optimized/images/wine-gold-meenakari.webp',
+    heading: 'Meenakari & Mashroo Weaves',
+    subheading: 'Rich zari borders and timeless craftsmanship — order directly on WhatsApp',
+    cta: 'Shop Sarees',
+    href: '/collections/sarees',
+  },
+  {
+    id: 'hero-3',
+    image: '/optimized/images/organza.webp',
+    heading: 'Organza, Pure Silk & Suits',
+    subheading: 'Message us for current pricing, colour options, and video previews',
+    cta: 'View All Items',
+    href: '/collections/all',
+  },
 ];

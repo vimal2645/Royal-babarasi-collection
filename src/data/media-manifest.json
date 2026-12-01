@@ -1,0 +1,208 @@
+{
+  "/optimized/images/mashroo-booti.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 100474,
+    "blurDataURL": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAwBQCdASoQACQAPt1Yo02opSMiNUgBEBuJbACdMoR7KdExWqkEekcgBVS9bftFvqd2gAD+5xiotfl5uGA8rNOG2Zwm/glRSU1p6dDxl0OQ7xSeKgakSyI/J/h9VHAE7M/hUBt0J6cs8GNlQixylVRhpqU0FGNrsWN4lggaFtIoC6PNdTazlQPJudgTCfC7dnCgMxdFQKl4pWVlzMcWRWT5iN3q7gZkFlKcUSqxuRnplJG2JS9tEePffzbCOj8eI/osfvS0ER+Cixs8nGyAAA=="
+  },
+  "/optimized/images/mashroo-katan.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 69830,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoQACQAPt1apE2opSOiNUgBEBuJbAC7ACauWxo9Hk7++GAA/tD6KlRUrHNxZCsUVOae/GdBl1sOVvN2gA+tpAEOUxbrxmgGDFkgmY95WwIuOStaOgJBeJVrjFlRb3vnf3ebJlnWYuV3ENWAAAA="
+  },
+  "/optimized/images/mashroo-meena.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 86056,
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoQACQAPuVipk2pJaOiNVgIASAciWUAwoGMgH+DjGOaLb6r30u5XHf5EC5AAPlicKZ15P8ax1BBtV4nGD7+xKKqc6NSM//UJuHkIYa5y46198IVPDRpj7SqtWC4tJAF8iiaxiQqiZve0J+wBTS//DF27p97akKJ/QgGexPfIAYQidc7O9tSIiMka1SPdfax/byw9Za+aadCsv0UeMAAAA=="
+  },
+  "/optimized/images/organza.webp": {
+    "width": 1200,
+    "height": 540,
+    "bytes": 83666,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAcAA4BaJagCdAEfqxX9FqUAAOJ/xP5I3e8RXCq1Xt/gndC27MeRRgoWTACINmC20j17V3+SiU2WliGFlG9XsKhPGuBRwLSAAA=="
+  },
+  "/optimized/images/pure-silk.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 86334,
+    "blurDataURL": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADQBACdASoQACQAPt1Wo02opKMiNUgBEBuJbACdMuOCmDfziyqU9alOt/Mk8W60AAD+3oTnfU1r0Ykta91Ufss6OXXVbnsZaDgKU0JINWytu2Pu+SAHh6XWf8yWlihinSHI2vPGadJYpAKkWoD4CQIzJm0W/Cc+oPX2kefPD9uA1F2tNqSzpQJmgiAHUcB/GgtfHBOt8dxiHxnU53qYFw9X+ACsCSHSFcOQDUPh9am0SITH3T+1woKpyAA="
+  },
+  "/optimized/images/semi-silk-banarasi-suit.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 97424,
+    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoQACQAPt1cpU2opSOiNUgBEBuJZQDKAClILY82f39C7iniQsdt5NzAAPzZZ+3ZmBVKz6mDpoopDPu3qbWOnXyuUouX5BriJNmK8cGhsYkrsytNFUZPYgR8C5B7lM/XtBpPOrPJfEWrw/q5e4nNB1VUkmsdcF0f7sFGYBLkeacQgSg4psG/W3ahQw5FzrdRsevq7ISYeO+AAA=="
+  },
+  "/optimized/images/yellow-floral-silk-1.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 51594,
+    "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASoQACQAPt1apE2opSOiNUgBEBuJagCdMt8EZHs0yNbEkq/PlDKa6IfoAAD+3oSQpOtRnmqobBx63/mHdRtRepHXb6du5R0tNOi7WYgmtzJ+CFSPz0ZR/f7a2g/WQOrm+38aAxECoJRU1W3irmHX84N8IYh+gJHXf8KEkpnK/MJqBfnBHfx3uK+Z/wUfYLmgAAA="
+  },
+  "/optimized/images/yellow-floral-silk-2.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 65156,
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASoQACQAPu1irU2ppaSiKqwBMB2JagCdABaVbhup/9me7E2dG8nQ/WHOVwAA/sOHEiFY7XLaXd47LYhkjBlJh11WTrB1XHTy8lnODVl5sSFzkwl7gpfcK6ExsLRK6aLyuoL3shQ5XvTNNh0fGvkUz5NFA69ZoQchAAA="
+  },
+  "/optimized/images/tanchui.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 104440,
+    "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoQACQAPt1cpU2opSOiNUgBEBuJbACsIIjD8+oyMNkevoZRCt8Say3IAP7EPNUjFJOOBPObjqR0gTT1/vy1YICewc7zIF2Xmtadm/MhZSfHhfKM1Xo7Z/NXqJrhru1DrOSu12PYnUJtpulTHlLbT5oaWgT7UOvcGmaEx8lFXEyyf0L1JX8K0U6t4d46uw0AoC4kwFR3EjKE3zlslQr3pa8AAAA="
+  },
+  "/optimized/images/magenta-floral-brocade-1.webp": {
+    "width": 1200,
+    "height": 540,
+    "bytes": 134042,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAcAA4BaJZAC7AD1rHv7FYAA/P2WN2ttLSoPCfVi1vtbaJzlCeY15d1FMu02oDFRq5WStf9yqXbMjIfqhyAAAAA="
+  },
+  "/optimized/images/magenta-floral-brocade-2.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 104290,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQACQAPt1Yo02opSMiNUgBEBuJZAC7ACzmaEzseyOeG74NLntAAP7a05s6SKAKcmjocVnmIhP1KuamaZ3OYPzKDTkbooiW+eMaiTI6FDyv0mPzsmA+nnPXZKJrMWGJxQsB1Knxjnl8uTf9ffIqTI86CkoV1g/X0W+HZmQAAAA="
+  },
+  "/optimized/images/wine-gold-meenakari.webp": {
+    "width": 1200,
+    "height": 540,
+    "bytes": 99726,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAcAA4BaJQBOgBk4/OxT2AD7z7R8v6UBntR6RylDN3g295y/TGEmNbonoc5W1bOR7boAAAA="
+  },
+  "/optimized/images/pink-teal-contrast.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 61202,
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoQACQAPu1irE2ppaSiKqwBMB2JZgCdABXyfKO70Wp25Oof/i2O0QAA/sOSy15sAICIzkPlg4X1Dx4QD9Pqx3mrEvqxDrjEsn1Sx8UUdseQUir/H29iMHCFntTbYHyL5HuUt36NoYXQcqaFgj4mBV7sAAA="
+  },
+  "/optimized/images/rust-orange-paisley.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 110026,
+    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoQACQAPt1cpE2opSOiNUgBEBuJaACsAC3VH1pbvBcDcuW0WnB33jAA/tT6i02lOLvbaHuQUsBZ0EcZDCnID7ucjCAvfoRoHYMVbvu7Sp9dC1KK0BJIAC/deDW8KSKjF5sts6wPQ33SfSY6S48PP7EaQooHTYgebYYOz6QdejdUvYzWQLz8AAAA"
+  },
+  "/optimized/images/olive-green-booti.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 103902,
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoQACQAPt1apE2opSOiNUgBEBuJYgAAeNcfRcf7sjH6Qhkr3wmAAP7ekjsK7RTG819clq/P7kJKZmVwMQOy+wzyGR8Mjv52PX06cy/rWtPg5AHEWJ+WNcm8Vdn1aLqd7zrTQW2he45Ct+fK2uC4SQN4jymTcbRr2GzpO/UxBgAAAA=="
+  },
+  "/optimized/images/brown-pink-border.webp": {
+    "width": 540,
+    "height": 1200,
+    "bytes": 126878,
+    "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoQACQAPt1apE2opSOiNUgBEBuJQBYj5gjgRgNYdPBt6NH5J5kN+dvuAAD+3obOSoz3BHBbjfUmJsaq3opoB3kyJozaTbB8oc1A2JS/JF7szcpKU+9F+PtPLViRPFPTgWvt0m174oDRu2MN67lnsTOPuDk/gQBmb56Vf6qhxspfPVyUzSSyW/+Gdp0hFlqkaewFwAAA"
+  },
+  "/optimized/videos/wine-gold-meenakari-variants.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 992598
+  },
+  "/optimized/posters/wine-gold-meenakari-variants.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 72802,
+    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdACMCRCz+Fpzj/CgwAPZgMN49wvd8HJ+5mr3b+jOFdXfaqV/+P/lzCMnSR1u88l+lpBWH1+g16hcQGzj+q1ixON0Nu4uc2pKPJUak1X8gUoqtAyOdzGtbl3MiZx5yzeNuyMkP7WRc5ztkzi+UqvI2FodTJdE6FfrYf/dtnV6JjilgAA=="
+  },
+  "/optimized/videos/pure-silk.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 1957680
+  },
+  "/optimized/posters/pure-silk-video.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 115978,
+    "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JbACsAywBOCfaZEZW9pXgAM4wDZycwHg9KIIoT7G4zVKi9cK9Mh2wwYvcrNHrR6nMhFrEmZn4Or4qZrhm2x4DCnnMCGVF0duV744p3BGaObl6zI2NsvPSU6wNiRZbh+LlGLteqSwpOE7r1RRBkoZOvKy8T/TVqvMMezG/egSqUaWmqJcsuJXL1yyaAcAZgAA="
+  },
+  "/optimized/videos/purple-green-jaal.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 2206080
+  },
+  "/optimized/posters/purple-green-jaal.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 169832,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JagCdACM73/usO4brJ9FPIB1lwAAA/jQ3v9gjGURRL9PMUgCGw7kAmN1hrwP6v63kTdCZ1JfPm7A5RhpK/HFZITYNpsNtS4Se/F6J96mMGU/SOjPaNjmT1XLjbbVVsDG1Tb4UMBUY4L05IAA="
+  },
+  "/optimized/videos/semi-silk-banarasi-suit.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 1892157
+  },
+  "/optimized/posters/semi-silk-banarasi-suit-video.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 133756,
+    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoQABwAPu1kqU2ppaQiMAgBMB2JZQDGfYxklkNbrwsrZ72LwvwYAAD+t3opmWlrylbbpE8bVLc3748aqfTm4Z/uiedA2VvVbUF/zWtsc6WRLCO4Rpc7lrtCGOTAtiNPH/gUemsDbUKUApLrksvnfjzqD9q4/atyKnIaQpzz2NbikAAA"
+  },
+  "/optimized/videos/magenta-floral-brocade.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 2853336
+  },
+  "/optimized/posters/magenta-floral-brocade-video.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 171238,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZgCsMoBOAbKEPb+hn/2muZgAAOAr5t3p8nKl4jxOhpDY+z/U9RGX26A6t5RgTud/JUKtKcbRsM7qtZ1iRGCiWrKkzNmCIXq8xf1OGopqMQDSx08hgaix8cwamq7Fq0ssXrMzLbBXLMmVWSwk/D81L+sZz+zFPsmnQ2MRGRFLKyQCMjPcC9+fdwXZeZPt/cMb6WmjSUAAAA=="
+  },
+  "/optimized/videos/crimson-red-jaal.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 2651969
+  },
+  "/optimized/posters/crimson-red-jaal.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 95366,
+    "blurDataURL": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBACdASoQABwAPu1iqk2ppaQiMAgBMB2JbACdAYxY7f6nyVWAwcP82YvityeAAPyrdJXYfRwBBBP0i7VdVQS5GOwGK25zIG2cUbgm5xNUfHsFDw4MO0tq7ys0o113LBCR76Cq6M7mV92tM1NAqAJ5wXvwto2fAf52uRq/wy2Vgtb0X1pNUKnSsH7p+wvKrM7DVKT/YUrk6Q5zr96/zBoAAAA="
+  },
+  "/optimized/videos/peacock-blue-booti.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 2267026
+  },
+  "/optimized/posters/peacock-blue-booti.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 164318,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABwAPu1iqk2ppaQiMAgBMB2JbACdMoACTuDh+IEkuMpB37CgAPZO3e8+fOlWXurThpSv7zhdkOB+IbVfFGVVK+bjch9H4z7WlBGn7Yp9jY0cWoHfoIEnGERvBgRk/ZLzyNOGMFPOaDhsBrWcLlR1TJvQ0sSWKFJ4acA0AAA="
+  },
+  "/optimized/videos/black-polka-booti.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 764114
+  },
+  "/optimized/posters/black-polka-booti.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 82950,
+    "blurDataURL": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAADwBACdASoQABwAPu1qrU8ppiQiMAgBMB2JbAC/ZwAViCwq4HQFpbD9c0kMQPfLz+AA/k09oo4HuP9ha4CHRDPAAOi8bjfGySPy9/SfSDII1sLWTW/Cg9hLtriLJkAe6LzKZv7xitIsjsnk/ar3lCBG5zkBxxlfkJwg/EEUs+Xhy5Bcu/cs8EWsErnz6XgYHWwbP+3uRbsPep6rnL4OEQHIowA97mIoN5cc2Dd8JCzw4LZMVsnkpZvKYZMMxiIvQR/kcqo/HmyIAAAA"
+  },
+  "/optimized/videos/wine-gold-meenakari-detail.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 838753
+  },
+  "/optimized/posters/wine-gold-meenakari-detail.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 68114,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoQABwAPu1kqU2ppaOiMAgBMB2JZgCsIExCYywBX9z18UmAAP24QcJ+JvkMGQi8x2y9Bko2yDnH1swT1u2UCm0F8bg6aRYsjAnk3GjxRNv0j323e9GUeli1wb2P56yXw1dELdXsaIcC885S+gAAAA=="
+  },
+  "/optimized/videos/pink-teal-contrast.mp4": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 957136
+  },
+  "/optimized/posters/pink-teal-contrast-video.webp": {
+    "width": 675,
+    "height": 1200,
+    "bytes": 146472,
+    "blurDataURL": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JbABTAAga6H5m+R8/qjPiqMwAAM46w91KBBV9oHCEX/qa+ITJaFugcA8pswln/aKWnxv/l4G2bvlbT2sJ1f50hhK18/f4KzlNultDOp8gioWmZEzXLdbXglbQLM44IFn/Yns2l/0T9YPEorO3YLH/W7M+rfvamhvf0qc1xnjPJqyxP5EdAAAA"
+  }
+}

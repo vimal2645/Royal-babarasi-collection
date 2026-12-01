@@ -1,13 +1,13 @@
 'use client';
 
-import { useRef, useState, useCallback, ReactNode } from 'react';
+import { useRef, useState, useCallback, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface CarouselProps {
   children: ReactNode[];
   className?: string;
-  gap?: number;        // px
-  peek?: boolean;      // show partial next card
+  gap?: number;
+  peek?: boolean;
 }
 
 export default function Carousel({ children, className = '', gap = 20, peek = true }: CarouselProps) {
@@ -31,22 +31,21 @@ export default function Carousel({ children, className = '', gap = 20, peek = tr
 
   return (
     <div className={`relative ${className}`}>
-      {/* Left arrow */}
       {canScrollLeft && (
         <button
+          type="button"
           onClick={() => scroll('left')}
-          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors"
+          className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-10 h-10 rounded-full bg-white shadow-md items-center justify-center hover:bg-gray-50 transition-colors text-[#1C1C1E]"
           aria-label="Scroll left"
         >
           <ChevronLeft size={18} />
         </button>
       )}
 
-      {/* Scroll container */}
       <div
         ref={scrollRef}
         onScroll={updateScrollState}
-        className={`flex overflow-x-auto no-scrollbar scroll-smooth ${peek ? 'pr-8 md:pr-0' : ''}`}
+        className={`flex overflow-x-auto no-scrollbar scroll-smooth ${peek ? 'pr-6 md:pr-0' : ''}`}
         style={{ gap: `${gap}px`, scrollSnapType: 'x mandatory' }}
       >
         {children.map((child, i) => (
@@ -56,11 +55,11 @@ export default function Carousel({ children, className = '', gap = 20, peek = tr
         ))}
       </div>
 
-      {/* Right arrow */}
       {canScrollRight && (
         <button
+          type="button"
           onClick={() => scroll('right')}
-          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors"
+          className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-10 h-10 rounded-full bg-white shadow-md items-center justify-center hover:bg-gray-50 transition-colors text-[#1C1C1E]"
           aria-label="Scroll right"
         >
           <ChevronRight size={18} />

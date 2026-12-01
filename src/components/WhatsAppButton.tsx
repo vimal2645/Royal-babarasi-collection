@@ -5,7 +5,7 @@ import type { Product } from '@/data/products';
 import { getWhatsAppInquiryLink, getWhatsAppLink } from '@/lib/whatsapp';
 
 interface WhatsAppButtonProps {
-  product?: Product;
+  product?: Pick<Product, 'slug' | 'name' | 'category' | 'fabric' | 'color' | 'price'>;
   message?: string;
   label?: string;
   variant?: 'solid' | 'compact' | 'pill';
@@ -41,9 +41,9 @@ export default function WhatsAppButton({
     : getWhatsAppInquiryLink(message);
 
   const variantClasses = {
-    solid: 'bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3.5 px-6 rounded-xl text-sm shadow-sm hover:shadow-md',
-    compact: 'bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-2 px-3 rounded text-xs',
-    pill: 'bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3.5 px-8 rounded-full text-sm shadow-sm',
+    solid: 'bg-[#0F7A40] hover:bg-[#0c6334] text-white font-semibold py-3.5 px-6 rounded-xl text-sm shadow-sm hover:shadow-md',
+    compact: 'bg-[#0F7A40] hover:bg-[#0c6334] text-white font-semibold py-2 px-3 rounded text-xs',
+    pill: 'bg-[#0F7A40] hover:bg-[#0c6334] text-white font-semibold py-3.5 px-8 rounded-full text-sm shadow-sm',
   }[variant];
 
   return (
@@ -52,9 +52,9 @@ export default function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-2 transition-colors ${variantClasses} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 transition-colors ${variantClasses} ${className}`}
     >
-      <WhatsAppIcon size={variant === 'compact' ? 14 : 18} />
+      <WhatsAppIcon size={variant === 'compact' ? 13 : 18} />
       {children ?? <span>{label}</span>}
     </a>
   );
